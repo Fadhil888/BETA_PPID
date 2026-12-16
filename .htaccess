@@ -1,0 +1,30 @@
+# ==============================================================================
+# PPID Kanwil Kementerian Agama Provinsi Kalimantan Utara
+# Server Security & Hardening Configuration (.htaccess)
+# ==============================================================================
+
+# 1. Nonaktifkan penjelajahan direktori (Directory Listing)
+Options -Indexes
+
+# 2. Blokir akses ke berkas sensitif (.env, .git, data/*.json, config, lockfiles)
+<FilesMatch "(\.env|\.git|\.gitignore|\.htaccess|\.json$|\.lock$|package\.json|composer\.|router\.php|reset_password\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 3. Blokir akses langsung ke folder penyimpanan data internal & alias uploads
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^admin/uploads/(.*)$ uploads/$1 [L,QSA]
+    RewriteRule ^data/ - [F,L]
+    RewriteRule ^\.env$ - [F,L]
+    RewriteRule ^config/ - [F,L]
+</IfModule>
+
+# 4. HTTP Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

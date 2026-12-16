@@ -1,0 +1,74 @@
+.scrollToTop, .pagination_area ul li a:hover{background-color:#006316; color:#fff}
+.scrollToTop:hover, .scrollToTop:focus, .pagination_area ul li a{background-color:#fff; color:#006316; border-color:1px solid #006316}
+.top_nav li a:hover{color:#006316}
+.search_form input[type="submit"]:hover{background-color:#006316}
+.navbar-default{background-color:#006316; border-color:#006316}
+.custom_nav li a:hover{border-color:#006316}
+.navbar-default .navbar-nav > li > a:hover, .navbar-default .navbar-nav > li > a:focus{background-color:#fff; color:#006316; border-color:#006316}
+.navbar-default .navbar-nav > .open > a, .navbar-default .navbar-nav > .open > a:hover, .navbar-default .navbar-nav > .open > a:focus{background-color:#fff; color:#006316; border-color:#006316}
+.navbar-nav > li > .dropdown-menu,
+.navbar-default .navbar-nav > li > .dropdown-menu,
+.navbar-default .navbar-nav .open .dropdown-menu{margin-top:1px; background-color:#006316 !important}
+.dropdown-menu > li > a,
+.navbar-default .navbar-nav .open .dropdown-menu > li > a{color:#ffffff !important}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus,
+.navbar-nav > li > .dropdown-menu > li > a:hover,
+.navbar-nav > li > .dropdown-menu > li > a:focus,
+.navbar-default .navbar-nav .open .dropdown-menu > li > a:hover,
+.navbar-default .navbar-nav .open .dropdown-menu > li > a:focus,
+.custom_nav .dropdown-menu > li > a:hover,
+.custom_nav .dropdown-menu > li > a:focus,
+.dropdown-menu > .active > a,
+.dropdown-menu > .active > a:hover,
+.dropdown-menu > .active > a:focus,
+.navbar-default .navbar-nav .open .dropdown-menu > .active > a,
+.navbar-default .navbar-nav .open .dropdown-menu > .active > a:hover,
+.navbar-default .navbar-nav .open .dropdown-menu > .active > a:focus{background-color:#ffffff !important; color:#006316 !important; border-color:#006316 !important; padding-left:20px !important}
+.navbar-default .navbar-toggle:hover, .navbar-default .navbar-toggle:focus{background-color:#006316}
+.slick-prev, .slick-next{background-color:#006316}
+.slick-prev:hover, .slick-next:hover{opacity:0.80}
+.bold_line span{background-color:#006316}
+.catg1_nav li .post_titile a:hover{color:#006316}
+.content_middle_middle:after{background-color:#006316}
+.content_middle_middle:before{background-color:#006316}
+.single_featured_slide > h2 a:hover{color:#006316}
+.catg_titile a:hover{color:#006316}
+span.meta_date:hover, span.meta_comment:hover, span.meta_more:hover, span.meta_comment a:hover, span.meta_more a:hover{color:#006316}
+.media-heading a:hover{color:#006316}
+.single_bottom_rightbar > h2{border-bottom:3px solid #006316}
+.nav-tabs{border-bottom:1px solid #006316}
+.nav-tabs > li.active > a, .nav-tabs > li.active > a:focus{color:#006316}
+.nav-tabs > li.active > a:hover{color:#006316 !important}
+.nav-tabs > li > a:hover{background-color:#006316; color:#fff !important}
+.single_bottom_rightbar ul li > a:hover{color:#006316}
+.labels_nav li a:hover{background-color:#006316}
+.breadcrumb{background-color:#006316; border:2px solid #006316}
+.single_page_area > h2{border-left:5px solid #006316}
+.post_commentbox a:hover, .post_commentbox span:hover{color:#006316}
+.single_page_content blockquote{border-color:#eee #006316; border-left:5px solid #006316}
+.single_page_content ul li:before{background:none repeat scroll 0 0 #006316}
+.post_pagination{border-bottom:2px solid #006316; border-top:2px solid #006316}
+.prev{border-right:2px solid #006316}
+.angle_left{background-color:#006316}
+.angle_right{background-color:#006316}
+.error_page_content h1:after, .error_page_content h1:before{border:2px solid #006316}
+.error_page_content p{border-bottom:2px solid #006316; border-top:2px solid #006316}
+.error_page_content p:after{border-top:1px solid #006316}
+.error_page_content p:before{border-top:1px solid #006316}
+.error_page_content p > a:hover{color:#006316}
+.our_office{border-top:2px solid #006316}
+.contact_us{border-top:2px solid #006316}
+.contact_form input[type="submit"]:hover{background-color:#006316; color:#fff; border-color:#006316}
+.our_office:before{border-bottom:1px solid #006316}
+.contact_us:before{border-bottom:1px solid #006316}
+.single_footer_top > h2{color:#006316}
+.similar_post h2 i{color:#006316}
+
+/* Dokumen PDF Viewer - Di halaman depan (publik), header info disembunyikan agar tampilan bersih langsung menampilkan lembar PDF */
+.pdf-viewer-card .pdf-viewer-header {
+  display: none !important;
+}
+.pdf-inline-remove-btn {
+  display: none !important;
+}

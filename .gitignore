@@ -1,0 +1,149 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment and sensitive credentials
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.cert
+*.pfx
+*.p12
+*.crt
+id_rsa*
+id_ed25519*
+
+# Data Privasi & Berkas Permohonan Warga (NIK, Nama, No. HP, Email Pemohon)
+data/permohonan.json
+
+# Local Archives & Backup Lama (Mencegah repositori membengkak ~300MB)
+v5/
+legacy_node_app/
+
+# Logs & Temporary files
+*.log
+error_log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.temp
+.cache/
+
+# OS & File System Metadata
+.DS_Store
+**/.DS_Store
+._*
+Thumbs.db
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Prisma & Database Files (Mencegah kebocoran dump database)
+prisma/*.db
+prisma/*.db-journal
+*.sqlite
+*.sqlite3
+*.sql
+!database_update.sql
+*.sql.gz
+*.dump
+
+# Backup & Archive Files (Mencegah arsip dan file cadangan lokal terunggah)
+*.bak
+*.backup
+*.old
+*.save
+*.orig
+*~
+*.swp
+*.swo
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Agent Skills & Local Security Audit Reports
+.agents/
+skills-lock.json
+security-audit/
+
+# Abaikan dokumen & file hasil upload lokal agar tidak menimpa dokumen asli di VPS
+uploads/dokumen/*
+!uploads/dokumen/.gitkeep
+uploads/tmp_chunks/*
+!uploads/tmp_chunks/.gitkeep
+
+# Upload gambar infografis & foto pejabat hasil dinamis admin
+images/infografis/*
+!images/infografis/.gitkeep
+!images/infografis/bpjs.jpeg
+!images/infografis/muharram.jpeg
+images/pejabat/*
+!images/pejabat/.gitkeep
+!images/pejabat/kakanwil.jpg
+
+# Data JSON dinamis hasil input admin di sistem
+data/*.json
+!data/.gitkeep
+data/pages/profil-singkat.json
+
+# ==============================================================================
+# Dokumen Laporan, Berkas Word/Office, Diagram Alur, Flowchart, ERD & Aset Dok
+# ==============================================================================
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.ppt
+*.drawio
+*.vsdx
+*.dia
+*.plantuml
+*.puml
+docs/
+documentation/
+doc_assets/
+
+# Pola nama berkas dokumentasi & diagram
+*DOKUMENTASI*
+*dokumentasi*
+*DIAGRAM*
+*diagram*
+*FLOWCHART*
+*flowchart*
+*ARSITEKTUR*
+*arsitektur*
+*ERD*
+*erd*
+DIAGRAM_ALUR_DAN_FLOWCHART.md
+ERD_SISTEM.md
+
+# Skrip generator dokumentasi lokal (Python)
+*.py
+build_ppid_documentation.py
+capture_screenshots.py
+render_diagrams.py
+
+# Berkas Laporan Internal Root (PDF, HTML)
+/LAPORAN_*
+/laporan_*
+!/laporan_*.php
+!laporan_kinerja.php
+!laporan_keuangan.php
+
+# Aset Gambar Desain/Draft Lokal
+images/Gemini_Generated_Image*
+images/Salinan*
+images/Yellow and Green*
+
+# Skrip Utilitas Lokal Sementara
+reset_password.php

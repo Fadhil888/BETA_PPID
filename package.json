@@ -1,0 +1,45 @@
+{
+  "name": "web-ppid",
+  "version": "1.0.0",
+  "description": "Portal Pejabat Pengelola Informasi dan Dokumentasi (PPID) - Kanwil Kemenag Kaltara",
+  "main": "server.js",
+  "scripts": {
+    "dev": "php -S 127.0.0.1:8000 router.php",
+    "start": "php -S 127.0.0.1:8000 router.php",
+    "serve": "php -S 127.0.0.1:8000 router.php",
+    "db:push": "prisma db push",
+    "db:seed": "node prisma/seed.js",
+    "db:studio": "prisma studio"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "keywords": [
+    "ppid",
+    "kemenag",
+    "kaltara",
+    "express",
+    "ejs"
+  ],
+  "author": "Kanwil Kemenag Kaltara",
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-session": "^1.19.0",
+    "helmet": "^7.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "prisma": "^6.19.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

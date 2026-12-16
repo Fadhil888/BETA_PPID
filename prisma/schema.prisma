@@ -1,0 +1,134 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id          Int      @id @default(autoincrement())
+  username    String   @unique
+  password    String
+  name        String   @default("Administrator")
+  role        String   @default("SUB_ADMIN") @db.VarChar(32)
+  permissions String?  @db.Text
+  status      String   @default("AKTIF") @db.VarChar(16)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+}
+
+model Permohonan {
+  id          Int      @id @default(autoincrement())
+  regNo       String   @unique // Format: PPID-YYYY-XXXX (e.g. PPID-2026-4812)
+  name        String
+  nik         String   @db.VarChar(16)
+  phone       String
+  email       String?
+  info        String   @db.Text
+  purpose     String
+  status      String   @default("PENDING") // PENDING, PROSES, SELESAI, DITOLAK
+  statusNotes String?  @db.Text // Admin notes / reasons
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Dokumen {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(255)
+  category    String   // berkala, serta-merta, setiap-saat, dikecualikan
+  year        Int
+  viewUrl       String   @db.Text
+  downloadUrl   String   @db.Text
+  downloadCount Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Tabel tunggal (singleton) untuk menyimpan akumulasi statistik situs
+model SiteStats {
+  id             Int @id @default(autoincrement())
+  totalVisitors  Int @default(0)  // Counter total pengunjung halaman beranda
+  totalDownloads Int @default(0)  // Counter total klik unduhan dokumen
+}
+
+model Pesan {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Berita {
+  id          String   @id @db.VarChar(100)
+  title       String   @db.VarChar(255)
+  img         String   @db.Text
+  fullImg     String   @map("full_img") @db.Text
+  preview     String   @db.Text
+  link        String   @db.Text
+  publishedAt String?  @map("published_at") @db.VarChar(100)
+  imgPosition String?  @default("center 50%") @map("img_position") @db.VarChar(50)
+  imgFit      String?  @default("cover") @map("img_fit") @db.VarChar(50)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("Berita")
+}
+
+model Infografis {
+  id          String   @id @db.VarChar(100)
+  title       String   @db.VarChar(255)
+  img         String   @db.Text
+  link        String?  @db.Text
+  sortOrder   Int      @default(0) @map("sort_order")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("Infografis")
+}
+
+model Agenda {
+  id         String   @id @db.VarChar(100)
+  judul      String   @db.VarChar(255)
+  tanggal    String   @db.VarChar(20)
+  jamMulai   String   @map("jam_mulai") @db.VarChar(10)
+  jamSelesai String   @map("jam_selesai") @db.VarChar(10)
+  pimpinan   String   @db.VarChar(255)
+  lokasi     String   @db.Text
+  keterangan String?  @db.Text
+  status     String   @default("Terjadwal") @db.VarChar(50)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("Agenda")
+}
+
+model Pejabat {
+  id          String   @id @db.VarChar(100)
+  nama        String   @db.VarChar(255)
+  jabatan     String   @db.VarChar(255)
+  status      String   @default("Di Kantor") @db.VarChar(50)
+  keterangan  String?  @db.Text
+  foto        String?  @db.VarChar(255)
+  inisial     String?  @db.VarChar(20)
+  warnaAvatar String?  @map("warna_avatar") @db.VarChar(20)
+  nomorHp     String?  @map("nomor_hp") @db.VarChar(50)
+  sortOrder   Int      @default(0) @map("sort_order")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("Pejabat")
+}
+
+model Navigation {
+  id        String   @id @db.VarChar(50)
+  data      String   @db.LongText
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("Navigation")
+}
